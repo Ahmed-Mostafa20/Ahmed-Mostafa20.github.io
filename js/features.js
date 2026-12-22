@@ -1,15 +1,13 @@
-/* Feature switches - the single place to turn any of the three visual pieces on or off.
+/* Feature switches - the single place to turn a visual piece on or off.
    Edit the three flags below, or override per page load with a query string:
      ?off=arch            architecture diagram
-     ?off=portrait        ascii portrait
      ?off=clock           alexandria clock + time-of-day greeting
-   Several at once: ?off=arch,portrait  ·  turn everything back on: ?off=none
+   Several at once: ?off=arch,clock  ·  turn everything back on: ?off=none
    Loaded in <head> (not deferred) so a switched-off block never paints. */
 (function () {
   var F = {
-    arch: true,      /* scroll-drawn architecture diagram, in the stack section */
-    portrait: true,  /* ascii portrait, in the background section */
-    clock: true      /* footer alexandria clock + boot greeting */
+    arch: true,     /* scroll-drawn architecture diagram, in the stack section */
+    clock: true     /* footer alexandria clock + time-of-day boot greeting */
   };
   window.SITE_FEATURES = F;
 
