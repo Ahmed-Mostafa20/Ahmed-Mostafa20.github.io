@@ -15,6 +15,10 @@
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+<div class="boot" id="boot" aria-hidden="true">
+  <pre></pre>
+  <span class="skip">tap or press any key to skip</span>
+</div>
 <header class="bar">
   <div class="bar-in">
     <a class="brand" href="#top"><span class="dot"></span><span class="brand-txt">ahmed-mostafa</span></a>
@@ -48,16 +52,17 @@
 
     <div class="term">
       <div class="term-bar"><i></i><i></i><i></i><em>~/ahmed · zsh</em></div>
-      <div class="term-body">
-        <div class="ln"><span class="p">$</span>whoami --verbose</div>
-        <dl>
-          <div><dt>role</dt><dd>Software Engineer, full-stack</dd></div>
-          <div><dt>builds</dt><dd>web applications &amp; back-end systems</dd></div>
-          <div><dt>focus</dt><dd>React · Next.js · ASP.NET Core · PostgreSQL</dd></div>
-          <div><dt>shipped</dt><dd>two production systems, built and deployed</dd></div>
-          <div><dt>status</dt><dd><span class="ok">open to full-time roles</span></dd></div>
-        </dl>
-        <div class="ln"><span class="p">$</span><span class="caret" aria-hidden="true"></span></div>
+      <div class="term-body" id="term">
+        <div class="term-out" id="term-out" role="log" aria-live="polite" aria-label="Terminal output"></div>
+        <form class="term-line" id="term-form" autocomplete="off" novalidate>
+          <span class="p" aria-hidden="true">$</span>
+          <label class="sr-only" for="term-input">Terminal input. Type help to list the commands.</label>
+          <input id="term-input" class="term-input" name="cmd" type="text" inputmode="text" enterkeyhint="send"
+                 spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"
+                 placeholder="type help, then enter">
+          <button class="term-run" type="submit" aria-label="Run command">&#9166;</button>
+        </form>
+        <p class="term-hint" id="term-hint">This one is real - tap it and type <b>help</b></p>
       </div>
     </div>
   </section>
@@ -197,7 +202,9 @@
 </div>
 </main>
 
+<script src="js/boot.js" defer></script>
 <script src="js/background.js" defer></script>
+<script src="js/terminal.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>
