@@ -16,14 +16,22 @@
 
   if (reduce || params.has('static')) { el.remove(); return; }
 
+  /* time-of-day greeting, in Alexandria time. Off with the clock feature. */
+  var greet = '';
+  if (window.alexandria && (!window.SITE_FEATURES || window.SITE_FEATURES.clock !== false)) {
+    greet = window.alexandria.greeting() + ' - ' + window.alexandria.hm() + ' in ' + window.alexandria.city;
+  }
   var lines = [
     ['ahmed@portfolio:~$ ', './boot'],
+    greet ? ['[ ok ] ', greet] : null,
     ['[ ok ] ', 'loading profile'],
     ['[ ok ] ', 'mounting selected work'],
     ['[ ok ] ', 'ready - welcome']
   ];
   var pre = el.querySelector('pre');
   var i = 0, t = 0;
+
+  lines = lines.filter(Boolean);
 
   function next() {
     if (!el || el.dataset.done) return;
