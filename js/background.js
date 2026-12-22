@@ -36,12 +36,12 @@
     offY = 1 - ((window.scrollY || 0) % STEP);
     ctx.clearRect(0, 0, W, H);
 
-    var band = ((t * 46) % (H + 320)) - 160;   // scan line travelling down
+    var band = ((t * 110) % (H + 320)) - 160;   // scan line travelling down
 
     // soft light band sweeping down the page, like a terminal refresh
     var g = ctx.createLinearGradient(0, band - 170, 0, band + 170);
     g.addColorStop(0, 'rgba(224,179,65,0)');
-    g.addColorStop(0.5, 'rgba(224,179,65,0.06)');
+    g.addColorStop(0.5, 'rgba(224,179,65,0.09)');
     g.addColorStop(1, 'rgba(224,179,65,0)');
     ctx.fillStyle = g;
     ctx.fillRect(0, band - 170, W, 340);
@@ -56,21 +56,21 @@
         var h = (Math.sin(i * 12.9898 + j * 78.233) * 43758.5453) % 1;
         if (h < 0) h += 1;
 
-        var phase = (x * 0.9 + y * 1.7) * 0.011 - t * 0.42 + h * 0.9;
-        var v = Math.sin(phase) + 0.55 * Math.sin(phase * 0.45 + t * 0.21 + h * 1.2);
+        var phase = (x * 0.9 + y * 1.7) * 0.011 - t * 0.5 + h * 0.9;
+        var v = 0.85 * Math.sin(phase) + 0.45 * Math.sin(phase * 0.45 + t * 0.21 + h * 1.2);
 
         var d = y - band;
-        if (d > -120 && d < 120) v += (1 - Math.abs(d) / 120) * 1.0;
+        if (d > -150 && d < 150) v += (1 - Math.abs(d) / 150) * 2.1;
 
-        if (v <= 0.62) continue;
-        var a = Math.min((v - 0.62) * 0.26, 0.36);
+        if (v <= 0.55) continue;
+        var a = Math.min((v - 0.55) * 0.42, 0.55);
         ctx.fillStyle = 'rgba(224,179,65,' + a.toFixed(3) + ')';
         ctx.fillRect(x - 1, y - 1, 2, 2);
       }
     }
   }
 
-  if (still) { frame(3.4); return; }
+  if (still) { frame(parseFloat(params.get('t')) || 3.4); return; }
 
   var last = 0, raf = 0, start = 0;
   function loop(now) {
